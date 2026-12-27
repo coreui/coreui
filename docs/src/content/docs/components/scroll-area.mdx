@@ -1,0 +1,158 @@
+---
+title: "Bootstrap 5 Scroll Area"
+name: "Scroll area"
+description: "Add a custom scrollbar to a list, a sidebar or a table while keeping native scrolling."
+css:
+  - https://cdn.jsdelivr.net/npm/@coreui/scroll-area@0.1.1/dist/styles.css
+js:
+  - https://cdn.jsdelivr.net/npm/@coreui/scroll-area@0.1.1/dist/coreui-scroll-area.min.js
+---
+
+CoreUI Scroll Area draws its own scrollbar over a container that still scrolls natively, so the wheel, touch gestures and the keyboard work as before. It is a separate, free package.
+
+## Installation
+
+Load the stylesheet and the script from a CDN:
+
+```html
+<link href="https://cdn.jsdelivr.net/npm/@coreui/scroll-area@0.1.1/dist/styles.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@coreui/scroll-area@0.1.1/dist/coreui-scroll-area.min.js" defer></script>
+```
+
+With a bundler, install the package from npm:
+
+```sh
+npm install @coreui/scroll-area
+```
+
+```js
+import { ScrollArea } from '@coreui/scroll-area'
+import '@coreui/scroll-area/styles.css'
+
+const scrollArea = new ScrollArea(document.querySelector('.scroll-area'), { orientation: 'vertical' })
+```
+
+## Usage
+
+Add `data-coreui-scroll-area` to an element with a height and put the content inside `.scroll-area-viewport` and `.scroll-area-content`. The script from the CDN starts it once the page has loaded. Without a limit on its height the area grows with the content and never scrolls vertically. `tabindex="0"` makes the viewport reachable with the keyboard, and `aria-label` names it for screen readers.
+
+<Example code={`<div class="scroll-area border rounded" data-coreui-scroll-area data-coreui-orientation="vertical" data-coreui-visibility="auto" style="height: 12rem">
+    <div class="scroll-area-viewport" tabindex="0" role="group" aria-label="Project files">
+      <div class="scroll-area-content">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">Design brief.pdf</li>
+          <li class="list-group-item">Cover photo.png</li>
+          <li class="list-group-item">Budget.xlsx</li>
+          <li class="list-group-item">Presentation.pptx</li>
+          <li class="list-group-item">Meeting notes.docx</li>
+          <li class="list-group-item">Interview.mp3</li>
+          <li class="list-group-item">Brand assets.zip</li>
+          <li class="list-group-item">Release notes.md</li>
+        </ul>
+      </div>
+    </div>
+  </div>`} />
+
+By default the scrollbar shows while the user scrolls or points at the area. With `data-coreui-visibility="auto"`, as in the examples on this page, it stays visible whenever the content overflows. Devices without a fine pointer, such as phones, and forced colors mode keep the system scrollbar.
+
+## Examples
+
+### Horizontal
+
+<Example code={`<div class="scroll-area border rounded" data-coreui-scroll-area data-coreui-orientation="horizontal" data-coreui-visibility="auto" style="height: 5rem">
+    <div class="scroll-area-viewport" tabindex="0" role="group" aria-label="Months">
+      <div class="scroll-area-content">
+        <div class="d-flex gap-2 p-2" style="width: max-content">
+          <span class="border rounded px-4 py-2">January</span>
+          <span class="border rounded px-4 py-2">February</span>
+          <span class="border rounded px-4 py-2">March</span>
+          <span class="border rounded px-4 py-2">April</span>
+          <span class="border rounded px-4 py-2">May</span>
+          <span class="border rounded px-4 py-2">June</span>
+          <span class="border rounded px-4 py-2">July</span>
+          <span class="border rounded px-4 py-2">August</span>
+          <span class="border rounded px-4 py-2">September</span>
+          <span class="border rounded px-4 py-2">October</span>
+          <span class="border rounded px-4 py-2">November</span>
+          <span class="border rounded px-4 py-2">December</span>
+        </div>
+      </div>
+    </div>
+  </div>`} />
+
+### Both directions
+
+A wide table scrolls in both directions with `data-coreui-orientation="both"`.
+
+<Example code={`<div class="scroll-area border rounded" data-coreui-scroll-area data-coreui-orientation="both" data-coreui-visibility="auto" style="height: 10rem">
+    <div class="scroll-area-viewport" tabindex="0" role="group" aria-label="Monthly sales">
+      <div class="scroll-area-content">
+        <table class="table mb-0" style="min-width: 62rem">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Berlin</th>
+              <th>London</th>
+              <th>Paris</th>
+              <th>Warsaw</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">January</th>
+              <td>120</td>
+              <td>65</td>
+              <td>54</td>
+              <td>50</td>
+            </tr>
+            <tr>
+              <th scope="row">February</th>
+              <td>137</td>
+              <td>72</td>
+              <td>87</td>
+              <td>65</td>
+            </tr>
+            <tr>
+              <th scope="row">March</th>
+              <td>154</td>
+              <td>79</td>
+              <td>120</td>
+              <td>80</td>
+            </tr>
+            <tr>
+              <th scope="row">April</th>
+              <td>171</td>
+              <td>86</td>
+              <td>153</td>
+              <td>95</td>
+            </tr>
+            <tr>
+              <th scope="row">May</th>
+              <td>188</td>
+              <td>93</td>
+              <td>186</td>
+              <td>110</td>
+            </tr>
+            <tr>
+              <th scope="row">June</th>
+              <td>205</td>
+              <td>100</td>
+              <td>219</td>
+              <td>125</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`} />
+
+## Full documentation
+
+The [Scroll Area documentation](https://coreui.io/scroll-area/docs/) covers every option, including:
+
+- [orientation](https://coreui.io/scroll-area/docs/guides/orientation/)
+- [reading and setting the scroll position](https://coreui.io/scroll-area/docs/guides/scroll-position/)
+- [customizing the size and color of the scrollbar](https://coreui.io/scroll-area/docs/guides/customizing/)
+- [right-to-left layouts](https://coreui.io/scroll-area/docs/guides/rtl/)
+- [accessibility](https://coreui.io/scroll-area/docs/guides/accessibility/)
+- [the `ScrollArea` API](https://coreui.io/scroll-area/docs/api/scroll-area/)

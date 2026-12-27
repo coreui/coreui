@@ -220,6 +220,9 @@ export default [
       globals: {
         ...globals.browser,
         coreui: 'readonly',
+        CoreUIInputMask: 'readonly',
+        CoreUIInputMaskDate: 'readonly',
+        CoreUIInputMaskNumber: 'readonly',
         dayjs: 'readonly'
       }
     },
