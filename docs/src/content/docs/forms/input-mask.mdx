@@ -1,0 +1,97 @@
+---
+title: "Bootstrap 5 Input Mask"
+name: "Input mask"
+description: "Add an input mask to Bootstrap form fields. Format phone numbers, dates, card numbers and prices as the user types, and read the raw value."
+js:
+  - https://cdn.jsdelivr.net/npm/@coreui/input-mask@0.1.0/dist/coreui-input-mask.min.js
+  - https://cdn.jsdelivr.net/npm/@coreui/input-mask@0.1.0/dist/coreui-input-mask-date.min.js
+  - https://cdn.jsdelivr.net/npm/@coreui/input-mask@0.1.0/dist/coreui-input-mask-number.min.js
+---
+
+import inputMask from './snippets/input-mask.js?raw'
+import inputMaskCreditCard from './snippets/input-mask-credit-card.js?raw'
+import inputMaskDate from './snippets/input-mask-date.js?raw'
+import inputMaskPrice from './snippets/input-mask-price.js?raw'
+
+An input mask formats the value while the user types and gives you the raw value without the formatting. CoreUI Input Mask is a separate, free package. It adds a mask to an `<input>` you already have, such as a `.form-control`, and changes none of its markup.
+
+## Installation
+
+Load the script from a CDN. Dates and numbers come in files of their own, so add them only when you use `dateMask` or `numberMask`.
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@coreui/input-mask@0.1.0/dist/coreui-input-mask.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@coreui/input-mask@0.1.0/dist/coreui-input-mask-date.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@coreui/input-mask@0.1.0/dist/coreui-input-mask-number.min.js"></script>
+```
+
+With a bundler, install the package from npm and import the functions you need:
+
+```sh
+npm install @coreui/input-mask
+```
+
+```js
+import { createMask, dateMask, numberMask } from '@coreui/input-mask'
+```
+
+The examples on this page use the scripts from the CDN, which add the globals `CoreUIInputMask`, `CoreUIInputMaskDate` and `CoreUIInputMaskNumber`. With the npm package, call the imported functions directly, and call `initInputMasks()` once if you use the data attribute.
+
+## Usage
+
+### Via data attributes
+
+Put the pattern in `data-coreui-input-mask`. The script adds the mask once the page has loaded.
+
+```html
+<input type="tel" class="form-control" data-coreui-input-mask="+1 (000) 000-0000" aria-label="Phone number, 10 digits">
+```
+
+### Via JavaScript
+
+Call `createMask` with the field and a pattern. In a pattern, `0` is a digit and every other character here stays as written. `onValueChange` receives the text in the field as `formatted`, the value without the fixed characters as `raw`, and `complete`, which is `true` once the whole pattern is filled.
+
+<Example code={`<label for="input-mask-phone" class="form-label">Phone number, 10 digits</label>
+  <input type="tel" class="form-control" id="input-mask-phone" autocomplete="tel">
+  <div class="mt-2">Raw value: <span id="input-mask-phone-result"></span></div>`} sandboxJs={inputMask} />
+
+<Code code={inputMask} lang="js" />
+
+## Examples
+
+### Credit card
+
+<Example code={`<label for="input-mask-credit-card" class="form-label">Card number, 16 digits</label>
+  <input type="text" class="form-control" id="input-mask-credit-card" inputmode="numeric" autocomplete="cc-number">`} sandboxJs={inputMaskCreditCard} />
+
+<Code code={inputMaskCreditCard} lang="js" />
+
+### Date
+
+`dateMask` checks that the date exists and fits between `min` and `max`. The raw value is an ISO string, such as `2019-05-16`.
+
+<Example code={`<label for="input-mask-date" class="form-label">Date of birth, MM/DD/YYYY</label>
+  <input type="text" class="form-control" id="input-mask-date" inputmode="decimal" autocomplete="bday">
+  <div class="mt-2">Raw value: <span id="input-mask-date-result"></span></div>`} sandboxJs={inputMaskDate} />
+
+<Code code={inputMaskDate} lang="js" />
+
+### Price
+
+`numberMask` groups the thousands and adds the currency symbol. The raw value is a plain number in text, such as `1234.5`.
+
+<Example code={`<label for="input-mask-price" class="form-label">Price in US dollars</label>
+  <input type="text" class="form-control" id="input-mask-price" inputmode="decimal">
+  <div class="mt-2">Raw value: <span id="input-mask-price-result"></span></div>`} sandboxJs={inputMaskPrice} />
+
+<Code code={inputMaskPrice} lang="js" />
+
+## Full documentation
+
+The [Input Mask documentation](https://coreui.io/input-mask/docs/) covers every option, including:
+
+- [patterns and your own tokens](https://coreui.io/input-mask/docs/guides/patterns/)
+- [dates and times](https://coreui.io/input-mask/docs/guides/dates/), [numbers and currencies](https://coreui.io/input-mask/docs/guides/numbers/) and [lists of patterns](https://coreui.io/input-mask/docs/guides/lists/)
+- [data attributes](https://coreui.io/input-mask/docs/guides/data-attributes/)
+- [accessibility](https://coreui.io/input-mask/docs/guides/accessibility/)
+- [the `createMask` API](https://coreui.io/input-mask/docs/api/create-mask/)
