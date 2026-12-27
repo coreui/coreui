@@ -6,6 +6,8 @@ js:
   - https://cdn.jsdelivr.net/npm/@coreui/input-mask@0.1.0/dist/coreui-input-mask.min.js
   - https://cdn.jsdelivr.net/npm/@coreui/input-mask@0.1.0/dist/coreui-input-mask-date.min.js
   - https://cdn.jsdelivr.net/npm/@coreui/input-mask@0.1.0/dist/coreui-input-mask-number.min.js
+otherFrameworks:
+  - input-mask
 ---
 
 import inputMask from './snippets/input-mask.js?raw'
@@ -68,11 +70,11 @@ Call `createMask` with the field and a pattern. In a pattern, `0` is a digit and
 
 ### Date
 
-`dateMask` checks that the date exists and fits between `min` and `max`. The raw value is an ISO string, such as `2019-05-16`.
+`dateMask` checks that the date exists and fits between `min` and `max`. The raw value is an ISO string, such as `2019-05-16`. The field keeps an impossible date as typed, so the user can correct any part of it. That date is never `complete`, and the example shows a message instead of the raw value.
 
 <Example code={`<label for="input-mask-date" class="form-label">Date of birth, MM/DD/YYYY</label>
-  <input type="text" class="form-control" id="input-mask-date" inputmode="decimal" autocomplete="bday">
-  <div class="mt-2">Raw value: <span id="input-mask-date-result"></span></div>`} sandboxJs={inputMaskDate} />
+  <input type="text" class="form-control" id="input-mask-date" inputmode="decimal" autocomplete="bday" aria-describedby="input-mask-date-result">
+  <output class="d-block mt-2" id="input-mask-date-result"></output>`} sandboxJs={inputMaskDate} />
 
 <Code code={inputMaskDate} lang="js" />
 
